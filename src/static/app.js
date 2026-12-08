@@ -1,4 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.getElementById("theme-toggle");
+  let darkMode = false;
+  try {
+    darkMode = localStorage.getItem("theme") === "dark";
+  } catch (error) {
+    console.error("Error retrieving saved theme:", error);
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
+    themeToggle.setAttribute("aria-pressed", String(darkMode));
+  }
+
+  applyTheme();
+  themeToggle.addEventListener("click", () => {
+    darkMode = !darkMode;
+    applyTheme();
+    try {
+      localStorage.setItem("theme", darkMode ? "dark" : "light");
+    } catch (error) {
+      // Keep the selected theme for the current page even without storage.
+    }
+  });
+
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
   const messageDiv = document.getElementById("message");
