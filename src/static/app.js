@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   try {
     darkMode = localStorage.getItem("theme") === "dark";
   } catch (error) {
-    // The theme can still be changed when browser storage is unavailable.
+    console.error("Error retrieving saved theme:", error);
   }
 
   function applyTheme() {
